@@ -1,10 +1,12 @@
 # Load Profile & TOU Simulator
 
+[English](README.md) | [ภาษาไทย](README_TH.md)
+
+## Overview
+
 Analyze electricity **load profile** data (power readings, usually every 15 minutes) and simulate **TOU (Time of Use)** or single-rate electricity cost. The app runs in your web browser on your own computer, so your data stays local.
 
-> 🇹🇭 ภาษาไทย: [README_TH.md](README_TH.md)
-
-## What it does
+## Features
 
 1. **Upload** `.csv`, `.txt`, `.xlsx`, or `.xls` files (up to 20 files, 50 MB each, 200 MB total). Multiple files are combined automatically.
 2. **Configure billing**: choose TOU or single rate, enter the rates, the On-Peak hours, and a holiday list.
@@ -17,15 +19,19 @@ Analyze electricity **load profile** data (power readings, usually every 15 minu
 
 For a full walkthrough, see the [User Guide](docs/USER_GUIDE_EN.md).
 
+## Tech Stack
+
+- **Python 3.12** (recommended; used by CI workflows)
+- `pandas`, `numpy`, `plotly`, `streamlit`, `openpyxl`, `xlrd` (`xlwt` is included in the install command in [GETTING_STARTED_EN.md](docs/GETTING_STARTED_EN.md), though not imported in the current code)
+- `unittest` (built-in) with `requirements-test.txt` for testing
+
 ## Download (Windows)
 
 Download the latest build from the [Releases page](https://github.com/OkayOkay101/DATAelectricWORKs/releases). Extract the zip and double-click `DATAelectricWORKs.exe`. Python does not need to be installed.
 
 The executable is not digitally signed, so Windows may show a SmartScreen warning. Choose "More info", then "Run anyway", if you trust the download.
 
-## Run from source
-
-Requirements: Python 3.12 is recommended.
+## Setup and Usage (Run from Source)
 
 ```bash
 python -m venv venv
@@ -34,11 +40,32 @@ pip install pandas numpy plotly streamlit openpyxl xlrd xlwt
 streamlit run app.py
 ```
 
-To generate sample data, run `python generate_mock_data.py`. This creates files in `mock_data/`.
+You can also launch the app via `python run_main.py`. To generate sample data in `mock_data/`, run `python generate_mock_data.py`.
+
+### Run Tests
+
+```bash
+pip install -r requirements-test.txt
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+## Project Structure
+
+| Path | Purpose |
+| :--- | :--- |
+| `app.py` | Streamlit user interface |
+| `data_handler.py` | Upload checks, file parsing, and preprocessing |
+| `tou_analyzer.py` | TOU period assignment, cost, and anomaly detection |
+| `generate_mock_data.py` | Generates sample data in `mock_data/` |
+| `run_main.py` | Launcher that starts the app with Streamlit |
+| `packaging/` | Windows PyInstaller build script and launcher |
+| `scripts/` | Repository checks (such as syntax verification) |
+| `tests/` | Unit and documentation tests |
+| `docs/` | Bilingual user and developer guides |
+
+For full developer details (CI workflows, Windows build, and test details), see the [Developer Guide](docs/DEVELOPMENT_EN.md).
 
 ## Documentation
-
-For developers (tests, CI, Windows build, project layout), see the [Developer Guide](docs/DEVELOPMENT_EN.md).
 
 | Document | Language |
 | :--- | :--- |
